@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise 💖</title>
+<style>
+body {
+ margin: 0;
+ height: 100vh;
+ background: linear-gradient(135deg, #ff4e8a, #ff758c);
+ font-family: 'Arial', sans-serif;
+ text-align: center;
+ overflow: hidden;
+ color: white;
+}
+h1 {
+ margin-top: 80px;
+ font-size: 32px;
+ padding: 0 15px;
+}
+button {
+ font-size: 18px;
+ padding: 12px 26px;
+ border: none;
+ border-radius: 30px;
+ cursor: pointer;
+ position: absolute;
+}
+#yesBtn {
+ background: #ff1e56;
+ color: #fff;
+ left: 30%;
+ top: 60%;
+}
+#noBtn {
+ background: #333;
+ color: #fff;
+ left: 55%;
+ top: 60%;
+}
+#message {
+ display: none;
+ margin-top: 100px;
+ padding: 20px;
+}
+.names {
+ font-size: 30px;
+ font-weight: bold;
+}
+.forever {
+ font-size: 34px;
+ margin-top: 20px;
+ animation: glow 1.5s infinite alternate;
+}
+@keyframes glow {
+ from { text-shadow: 0 0 10px #fff; }
+ to { text-shadow: 0 0 25px #ffdee9; }
+}
+/* Floating hearts */
+.heart {
+ position: fixed;
+ bottom: -10px;
+ font-size: 24px;
+ animation: float 6s linear infinite;
+}
+@keyframes float {
+ 0% { transform: translateY(0); opacity: 1; }
+ 100% { transform: translateY(-100vh); opacity: 0; }
+}
+/* Love Popup */
+#popup {
+ display: none;
+ position: fixed;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ background: rgba(0,0,0,0.6);
+ justify-content: center;
+ align-items: center;
+}
+#popupContent {
+ background: white;
+ color: #ff1e56;
+ padding: 30px;
+ border-radius: 20px;
+ font-size: 26px;
+ animation: pop 0.5s ease;
+}
+@keyframes pop {
+ from { transform: scale(0); }
+ to { transform: scale(1); }
+}
+</style>
+</head>
+<body>
+<h1>💖 Will you be my Valentine? 💖</h1>
+<button id="yesBtn" onclick="sayYes()">YES 💘</button>
+<button id="noBtn" onmouseover="moveNo()">NO 🙈</button>
+<div id="message">
+<div class="names">Akanksha ❤️ Yogesh Srivastava</div>
+<p>Thank you for being my Valentine 💕</p>
+<div class="forever">Forever Mine 💍💖</div>
+</div>
+<!-- Love Popup -->
+<div id="popup">
+<div id="popupContent">❤️ I Love You Akanksha ❤️</div>
+</div>
+<!-- Romantic Music -->
+<audio id="music" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+<script>
+function moveNo() {
+ const noBtn = document.getElementById("noBtn");
+ const x = Math.random() * (window.innerWidth - 100);
+ const y = Math.random() * (window.innerHeight - 100);
+ noBtn.style.left = x + "px";
+ noBtn.style.top = y + "px";
+}
+function sayYes() {
+ document.querySelector("h1").style.display = "none";
+ document.getElementById("yesBtn").style.display = "none";
+ document.getElementById("noBtn").style.display = "none";
+ document.getElementById("message").style.display = "block";
+ document.getElementById("music").play();
+ createHearts();
+ showPopup();
+}
+function showPopup() {
+ const popup = document.getElementById("popup");
+ popup.style.display = "flex";
+ setTimeout(() => {
+   popup.style.display = "none";
+ }, 3000);
+}
+function createHearts() {
+ setInterval(() => {
+   const heart = document.createElement("div");
+   heart.className = "heart";
+   heart.innerHTML = "❤️";
+   heart.style.left = Math.random() * 100 + "vw";
+   heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+   document.body.appendChild(heart);
+   setTimeout(() => heart.remove(), 6000);
+ }, 300);
+}
+</script>
+</body>
+</html>
